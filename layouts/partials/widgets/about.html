@@ -42,7 +42,7 @@
           {{- end -}}
         </h2>
 
-        {{ with $person.role }}<h3>{{ . | markdownify | emojify }}</h3>{{ end }}
+        {{/* The role ("DPhil student, Oxford") is not shown here; the bio says it. */}}
 
         {{ range $person.organizations }}
         <h3>
@@ -55,7 +55,7 @@
         {{ with $person.contact_email }}
         <h3>
           <a class="js-obf-email" href="#" data-u="{{ .user | base64Encode }}" data-d="{{ .domain | base64Encode }}">
-            <span>Email: <span class="js-obf-email-text"></span></span>
+            <span class="js-obf-email-text"></span>
           </a>
         </h3>
         <script>
@@ -97,18 +97,5 @@
       {{ $person_page.Content }}
     </div>
 
-    {{ with $person.education }}
-    <div class="section-subheading">{{ i18n "education" | markdownify }}</div>
-    <ul class="ul-edu mb-0">
-      {{ range .courses }}
-      <li>
-        <div class="description">
-          <p class="course">{{ .course }}{{ with .year }}, {{ . }}{{ end }}</p>
-          <p class="institution">{{ .institution }}</p>
-        </div>
-      </li>
-      {{ end }}
-    </ul>
-    {{ end }}
   </div>
 </div>
