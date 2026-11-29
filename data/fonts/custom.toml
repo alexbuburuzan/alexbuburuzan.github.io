@@ -1,11 +1,17 @@
 # Font style metadata
 name = "mine"
 
-# Optional Google font URL
-google_fonts = "family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Libertinus+Mono&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400"
+# All fonts are self-hosted (static/fonts, declared in assets/scss/custom.scss).
+# Headings: Libertinus Serif Display. Text: Libertinus Sans.
+# Do not load Libertinus from Google Fonts: that build has no GSUB table, so
+# ligatures and old-style figures would stop working.
+#
+# To go back to the original pairing, set heading_font and nav_font to
+# "Cormorant Garamond" and google_fonts to
+# "family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700".
+google_fonts = ""
 
-# Font families
-heading_font = "Cormorant Garamond"
+heading_font = "Libertinus Serif Display"
 body_font = "Libertinus Sans"
-nav_font = "Cormorant Garamond"
+nav_font = "Libertinus Serif Display"
 mono_font = "Libertinus Mono"

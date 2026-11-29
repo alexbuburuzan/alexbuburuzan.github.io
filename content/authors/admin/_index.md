@@ -36,17 +36,15 @@ contact_email:
   domain: robots.ox.ac.uk
 education:
   courses:
-    - course: DPhil, Autonomous Intelligent Machines and Systems
+    - course: DPhil, Autonomous Intelligent Machines and Systems ([AIMS CDT](https://aims.robots.ox.ac.uk/students/))
       institution: University of Oxford
       year: 2025 - 2029
-    - course: BSc (Hons), Artificial Intelligence with Industrial Experience
-      institution: The University of Manchester
+    - course: BSc, Artificial Intelligence with Industrial Experience
+      institution: University of Manchester
       year: 2021 - 2025
 superuser: true
 highlight_name: true
 ---
-I'm Alex, a DPhil (PhD) student in the [Visual Geometry Group (VGG)](https://www.robots.ox.ac.uk/~vgg/people.html) at the University of Oxford, advised by [Prof. Andrew Zisserman](https://www.robots.ox.ac.uk/~az/) and [Dr. Puneet Dokania](https://puneetdokania.github.io/), researching generative modelling for perception. Part of the [AIMS CDT](https://aims.robots.ox.ac.uk/students/).
+I'm Alex, a **DPhil** (PhD) student in the [Visual Geometry Group (VGG)](https://www.robots.ox.ac.uk/~vgg/people.html) at **University of Oxford**, advised by [Prof. Andrew Zisserman](https://www.robots.ox.ac.uk/~az/) and [Dr. Puneet Dokania](https://puneetdokania.github.io/). I work on generative modelling for perception.
 
-Before starting my DPhil, I graduated with a BSc in AI from The University of Manchester. I completed my [dissertation](https://arxiv.org/pdf/2507.23058) supervised by [Prof. Tim Cootes](https://scholar.google.com/citations?user=zhlk0OsAAAAJ&hl=en) on counterfactual generation using diffusion inpainting models (see [MObI](/mobi/) and [AnydoorMed](/anydoormed/)).
-
-I began my computer vision journey at 16 in a medical imaging startup, later rejoining as a research engineer. Afterwards, I spent a year at [Five AI](https://www.five.ai/research) as a research engineer intern working on multimodal sensor fusion and synthetic data generation for autonomous driving, before returning as a research scientist intern on Vision Language Action models (VLAs).
+Before Oxford, I completed a BSc in AI at the University of Manchester, where my [dissertation](https://arxiv.org/pdf/2507.23058) with [Prof. Tim Cootes](https://scholar.google.com/citations?user=zhlk0OsAAAAJ&hl=en) used diffusion inpainting for counterfactual generation ([MObI](/mobi/), [AnydoorMed](/anydoormed/)). Along the way I've worked on medical imaging at [Rayscape](https://rayscape.ai/), which I first joined at 16, and on autonomous driving at [Five AI](https://www.five.ai/research), most recently on Vision Language Action models.

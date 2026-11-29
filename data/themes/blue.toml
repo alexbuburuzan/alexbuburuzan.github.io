@@ -3,7 +3,7 @@ name = "Blue"
 
 [light]
   # Primary
-  primary = "#707070"
+  primary = "#545454"
 
   # Menu
   menu_primary = "#e9f1f6"
@@ -12,8 +12,8 @@ name = "Blue"
   menu_title = "#000"
 
   # Links
-  link = "#222"
-  link_hover = "#222"
+  link = "#1a1a1a"
+  link_hover = "#1a1a1a"
   link_decoration = "underline"
 
   # Home sections

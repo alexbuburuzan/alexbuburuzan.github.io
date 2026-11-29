@@ -1,0 +1,39 @@
+{{ $ := .root }}
+{{ $page := .page }}
+
+{{/*
+  Education, as its own section after Publications. The degrees are read from
+  the author profile (content/authors/admin/_index.md, `education.courses`),
+  so they are still written in one place.
+
+  The theme only adds a section heading and its row/column wrappers to its own
+  widget types (see widget_page.html, `$use_cols`), so this template writes the
+  same markup itself; the heading then looks like Publications and Experience.
+*/}}
+{{ $author := site.GetPage (printf "/authors/%s" ($page.Params.author | default "admin")) }}
+<div class="row justify-content-center">
+  <div class="section-heading col-12 mb-3 text-center">
+    <h1 class="mb-0">{{ $page.Title }}</h1>
+  </div>
+<div class="col-12">
+{{ with $author.Params.education }}
+    {{/* Same grid as Experience: degree (bold) | university (teal) | years,
+         and the subject indented below. `course` is written "Degree, Subject"
+         and split at the first comma. */}}
+    {{/* Same grid as Experience: degree (bold) | university (teal) | years,
+         and the subject indented below. `course` is written
+         "Degree, Subject" and split at the first comma. */}}
+    <div class="exp-grid edu-grid">
+      {{ range $i, $c := .courses }}
+      {{ $row := add (mul $i 2) 1 }}
+      {{ $parts := split $c.course ", " }}
+      {{ $cls := cond (eq $i 0) "exp-row first" "exp-row group" }}
+      <span class="exp-title {{ $cls }}" style="grid-row: {{ $row }}">{{ index $parts 0 }}</span>
+      <span class="exp-company {{ $cls }}" style="grid-row: {{ $row }}">{{ $c.institution }}</span>
+      <span class="exp-meta exp-dates {{ $cls }}" style="grid-row: {{ $row }}">{{ with $c.year }}{{ replace . " - " " – " }}{{ end }}</span>
+      <div class="exp-desc" style="grid-row: {{ add $row 1 }}">{{ delimit (after 1 $parts) ", " | markdownify }}</div>
+      {{ end }}
+    </div>
+{{ end }}
+</div>
+</div>

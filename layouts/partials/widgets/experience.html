@@ -1,45 +1,42 @@
 {{ $ := .root }}
 {{ $page := .page }}
-{{ $columns := $page.Params.design.columns | default "2" }}
+{{ $date_format := $page.Params.date_format | default "January 2006" }}
 
-<!-- Experience widget -->
-<div class="col-12 {{if eq $columns "2"}}col-lg-8{{end}}">
+{{/*
+  Experience as one grid, so every role lines up in columns:
+
+      role (bold) | company (teal) | dates | place
+      description, indented, under them
+
+  A new company starts with extra space above it (class `group`). The margin
+  column to the right is left empty. On narrow screens the grid becomes
+  ordinary lines (see custom.scss). `company_logo` in experience.md is no
+  longer shown.
+*/}}
+<div class="col-12">
   {{ with $page.Content }}{{ . }}{{ end }}
 
-  {{ if $page.Params.experience }}
-  {{ range $page.Params.experience }}
-  <div class="experience-item" style="margin-bottom: 1.6rem; display: flex; gap: 1rem; align-items: flex-start;">
-    {{- if .company_logo}}
-    {{- $svg_icon := resources.Get (printf "media/icons/brands/%s.svg" .company_logo) -}}
-    {{ if not $svg_icon }}{{ errorf "Brand logo not found at `assets/media/icons/brands/%s.svg`" .company_logo }}{{end}}
-    <div style="flex-shrink: 0; margin-top: 0.2rem;">
-      {{- with .company_url}}<a href="{{.}}" target="_blank" rel="noopener">{{end -}}
-      <img src="{{ $svg_icon.RelPermalink }}" width="56px" height="56px" alt="{{.company | plainify}}" loading="lazy">
-      {{- with .company_url}}</a>{{end -}}
-    </div>
-    {{end}}
-    <div>
-      <div class="exp-title">{{.title | markdownify | emojify}}</div>
-      <div class="exp-company">
-        {{- with .company_url}}<a href="{{.}}" target="_blank" rel="noopener">{{end -}}
-        {{.company | markdownify | emojify}}
-        {{- with .company_url}}</a>{{end -}}
-      </div>
-      <div class="exp-meta">
-        {{ (time .date_start) | time.Format ($page.Params.date_format | default "January 2006") }} –
-        {{ if .date_end }}
-          {{ (time .date_end) | time.Format ($page.Params.date_format | default "January 2006") }}
-        {{ else }}
-          {{ i18n "present" | default "Present" }}
-        {{ end }}
-        {{with .location}}
-          <span class="middot-divider"></span>
-          <span>{{.}}</span>
-        {{end}}
-      </div>
-      {{with .description}}<div style="font-size: 0.95rem; color: #444; margin-top: 0.2rem;">{{. | markdownify | emojify}}</div>{{end}}
-    </div>
+  {{ $items := $page.Params.experience }}
+  <div class="exp-grid">
+  {{ $row := 1 }}
+  {{ range $i, $e := $items }}
+    {{ $prev := "" }}{{ if gt $i 0 }}{{ $prev = (index $items (sub $i 1)).company }}{{ end }}
+    {{ $first := ne $e.company $prev }}
+    {{ $cls := cond $first (cond (eq $i 0) "exp-row first" "exp-row group") "exp-row" }}
+
+    <span class="exp-title {{ $cls }}" style="grid-row: {{ $row }}">{{ $e.title | markdownify }}</span>
+    <span class="exp-company {{ $cls }}" style="grid-row: {{ $row }}">
+      {{- with $e.company_url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end -}}
+      {{ $e.company | markdownify }}
+      {{- with $e.company_url }}</a>{{ end -}}
+    </span>
+    <span class="exp-meta exp-dates {{ $cls }}" style="grid-row: {{ $row }}">
+      {{- (time $e.date_start) | time.Format $date_format }} – {{ if $e.date_end }}{{ (time $e.date_end) | time.Format $date_format }}{{ else }}{{ i18n "present" | default "Present" }}{{ end -}}
+    </span>
+    <span class="exp-meta exp-place {{ $cls }}" style="grid-row: {{ $row }}">{{ $e.location }}</span>
+    <div class="exp-desc" style="grid-row: {{ add $row 1 }}">{{ with $e.description }}{{ . | markdownify }}{{ end }}</div>
+
+    {{ $row = add $row 2 }}
+  {{ end }}
   </div>
-  {{end}}
-  {{end}}
 </div>

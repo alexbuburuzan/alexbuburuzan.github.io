@@ -1,18 +1,68 @@
 // ─── Tufte-inspired minimalist overrides ───────────────────────────────────
+// One typeface, white ground, no drawn lines: sections are separated by space
+// and the only edges on the page are the edges of pictures.
+
+// Fonts — self-hosted so that ligatures, old-style figures and small caps
+// work (see static/fonts/README.md).
+@font-face { font-family: "Libertinus Sans"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("/fonts/LibertinusSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Libertinus Sans"; font-weight: 400; font-style: italic; font-display: swap;
+  src: url("/fonts/LibertinusSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Libertinus Sans"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("/fonts/LibertinusSans-Bold.woff2") format("woff2"); }
+// The display serif has a single cut. It is declared once per weight the theme
+// might ask for, so no browser falls back to another font or fakes a bold.
+@each $w in 300, 400, 500, 600, 700 {
+  @font-face { font-family: "Libertinus Serif Display"; font-weight: $w; font-style: normal; font-display: swap;
+    src: url("/fonts/LibertinusSerifDisplay-Regular.woff2") format("woff2"); }
+}
+@font-face { font-family: "Libertinus Serif"; font-weight: 400; font-style: italic; font-display: swap;
+  src: url("/fonts/LibertinusSerif-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Libertinus Mono"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("/fonts/LibertinusMono-Regular.woff2") format("woff2"); }
+
+// Font stacks
+// -----------
+// Every stack ends in fonts that look like the real one, never in the browser's
+// default. If a file fails to load, the page falls back to the nearest
+// installed relative (Optima and Candara for the sans, Palatino and Georgia
+// for the serif) instead of Arial or Times. The theme's own rules fall back to
+// plain `sans-serif`, so they are overridden here; `scripts/check-fonts.py`
+// fails the build if that ever stops being true.
+:root {
+  --font-text: "Libertinus Sans", Optima, Candara, "Gill Sans", "Segoe UI", sans-serif;
+  --font-head: "Libertinus Serif Display", "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-mono: "Libertinus Mono", ui-monospace, Menlo, Consolas, monospace;
+  // Section headings: the serif's italic, as Tufte sets his. Italic marks them
+  // as labels for what follows, so they never compete with bold titles.
+  --font-section: "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+html, body { font-family: var(--font-text); font-synthesis: none; }
+
+h1, h2, h3, h4, h5, h6,
+.navbar-light,
+.section-subheading,
+.portrait-title h2,
+.article-title { font-family: var(--font-head); }
+
+pre, code, kbd, samp { font-family: var(--font-mono); }
 
 // Design tokens
 // -------------
-// Font scale — 4 sizes (1=smallest, 4=largest)
 // Gray scale — 3 shades
 :root {
-  --fs-1: 0.78rem;
-  --fs-2: 0.9rem;
-  --fs-3: 1.08rem;
-  --fs-4: 1.4rem;
+  // Four sizes. Every piece of text on the site uses one of these.
+  --fs-1: 0.78rem;    // small — dates, places, buttons, footer
+  --fs-2: 0.9rem;     // text  — bio, authors, venues, descriptions
+  --fs-title: 1.08rem; // title — paper titles and job titles (as on the original site)
+  --fs-3: 1.4rem;     // large — the name and section headings
 
-  --gray-1: #222;  // headings, strong text
-  --gray-2: #555;  // secondary — role, company, conference
-  --gray-3: #999;  // tertiary — meta, footer, dates
+  // The greys are the original three (#222, #555, #999) scaled by 0.75
+  // towards black, so text reads darker while keeping the same steps.
+  --gray-1: #1a1a1a;  // headings, strong text
+  --gray-2: #404040;  // secondary — role, company, conference
+  --gray-3: #737373;  // tertiary — meta, footer, dates
   --border:  #e8e8e8;
   --accent:  #558C8C;  // very important elements
 }
@@ -27,14 +77,25 @@
 
 // 1. Base typography
 // -------------------
+// The theme's `font_size: xl` sets the base to 23px on wide screens, which is
+// too large here. This is the one number to change to scale all the type.
+@media screen and (min-width: 58em) {
+  html { font-size: 19px; }
+}
+
 body {
-  font-size: var(--fs-3);
+  font-size: var(--fs-2);
   font-weight: 400;
+  color: #262626;   // the theme's default text grey (#333), scaled the same way
+  font-variant-numeric: lining-nums proportional-nums;   // plain figures, not old-style
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2 { font-weight: 600; }
-h3, h4, h5 { font-weight: 500; }
+// Headings are set in Libertinus Serif Display (see data/fonts/custom.toml),
+// text in Libertinus Sans: the serif and sans of one family.
+h1, h2, h3, h4, h5, .portrait-title h2 { font-weight: 400; font-synthesis: none; }
 
 .article-style {
   font-size: var(--fs-2);
@@ -42,12 +103,15 @@ h3, h4, h5 { font-weight: 500; }
   p { margin-bottom: 0.4rem; }
 }
 
+// Keep the bio to a readable line length (about 75 characters).
+.wg-about .article-style { max-width: 34rem; }
+
 // 2. Layout — uniform white
 // --------------------------
+// Sections are separated by space, not by rules.
 .home-section {
   background: #fff !important;
-  padding: 28px 0 !important;
-  border-bottom: 1px solid var(--border);
+  padding: 2.25rem 0 !important;
 }
 
 .home-section:first-of-type {
@@ -59,7 +123,6 @@ h3, h4, h5 { font-weight: 500; }
 // ----------
 .navbar {
   box-shadow: none !important;
-  border-bottom: 1px solid var(--border);
   background: #fff !important;
 }
 
@@ -108,33 +171,45 @@ h3, h4, h5 { font-weight: 500; }
 
 .experience-item img { object-fit: contain; }
 
-.exp-title {
-  font-size: var(--fs-3);
-  font-weight: 600;
-  color: var(--gray-1) !important;
-  margin-bottom: 0.1rem !important;
+// One block per company, built like a publication entry: text beside the
+// rule on the left, the logo once on the right, the roles beneath each other.
+// Each role reads like a citation: title, institution in the accent, then
+// supporting text in grey. The rule and spacing come from `.pub-item` below.
+.exp-body { flex: 1 1 auto; min-width: 0; }
+.exp-logo { flex: 0 0 auto; padding-top: 0.25rem; }
+
+.exp-role + .exp-role { margin-top: 1.1rem; }
+
+// Role, company and dates share one line (and wrap only if the column is
+// too narrow). The baseline keeps the three sizes aligned.
+.exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.1rem;
+  margin-bottom: 0.15rem;
 }
+
+.exp-title { font-size: var(--fs-title); color: var(--gray-1) !important; }
 
 .exp-company {
   font-size: var(--fs-2);
-  color: var(--gray-2) !important;
-  margin-bottom: 0.1rem !important;
+  color: var(--accent) !important;
 
-  a { text-decoration: underline; }
+  a { color: inherit; }
 }
 
-.exp-meta {
-  font-size: var(--fs-1);
-  color: var(--gray-3) !important;
-  margin-bottom: 0.4rem;
-}
+.exp-meta { font-size: var(--fs-1); color: var(--gray-3) !important; }
+
+.exp-desc { font-size: var(--fs-2); color: var(--gray-2); }
 
 
 // 6. Publications
 // ----------------
 // One rule set for both the homepage listing and /publication/; both render
 // through `layouts/partials/views/pub_item.html`.
-.pub-item {
+.pub-item,
+.experience-item {
   display: flex;
   align-items: flex-start;
   gap: 1.5rem;
@@ -160,7 +235,7 @@ h3, h4, h5 { font-weight: 500; }
 .pub-item-title {
   margin-bottom: 0.15rem;
 
-  a { font-size: var(--fs-3); }
+  a { font-size: var(--fs-title); }
 }
 
 .pub-item-venue {
@@ -178,10 +253,13 @@ h3, h4, h5 { font-weight: 500; }
 // rather than being hidden. Multi-panel paper figures are unreadable at
 // thumbnail size on a phone, so give them the whole column.
 @media screen and (max-width: 768px) {
-  .pub-item {
+  .pub-item,
+  .experience-item {
     flex-direction: column;
     gap: 0.6rem;
   }
+
+  .exp-logo { order: -1; }
 
   .pub-item-figure {
     max-width: 100%;
@@ -220,12 +298,18 @@ h3, h4, h5 { font-weight: 500; }
 .section-heading h1,
 .col-12 > h1,
 .pub .article-container > h3 {   // "TL;DR" heading on publication pages
-  font-size: var(--fs-4);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: var(--fs-3);
+  font-weight: 400;
+  letter-spacing: 0.005em;
   color: var(--gray-1);
   margin: 0 0 0.75rem;
 }
+
+// "Education" matches the other section headings.
+.section-subheading { font-size: var(--fs-3); font-weight: 400; letter-spacing: 0.005em; color: var(--gray-1); }
+
+// Headings share the left edge of what they introduce.
+.home-section .section-heading { text-align: left !important; }
 
 // 8. Footer
 // ----------
@@ -239,7 +323,8 @@ h3, h4, h5 { font-weight: 500; }
 
 // 9. Avatar & portrait spacing
 // -----------------------------
-.avatar-circle { border-radius: 12px !important; }
+.avatar-circle { border-radius: 4px !important; }
+.wg-about .avatar { width: 9rem; height: 9rem; }
 
 #profile { padding: 0; }
 
@@ -250,7 +335,7 @@ h3, h4, h5 { font-weight: 500; }
 
 .portrait-title h3 {
   color: var(--accent);
-  font-family: var(--font-body, "Libertinus Sans", sans-serif);
+  font-family: var(--font-text);
   font-weight: 400;
 }
 
@@ -293,9 +378,9 @@ ul.ul-edu li .description p.institution {
   padding-bottom: 2.5rem;
 
   > h1 {
-    font-size: var(--fs-4);
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-size: var(--fs-3);
+    font-weight: 400;
+    letter-spacing: 0.005em;
     margin: 0 0 1rem;
   }
 }
@@ -344,13 +429,11 @@ ul.ul-edu li .description p.institution {
 .photo-counter {
   font-size: var(--fs-2);
   color: var(--gray-3);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .photo-license {
   margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
   font-size: var(--fs-2);
   color: var(--gray-3);
 
@@ -361,7 +444,366 @@ ul.ul-edu li .description p.institution {
   .photo-frame { height: 65vh; }
 }
 
+// Links in running text get the same thin grey underline as the profile
+// links (CV, LinkedIn, …), so every underline on the site is one weight.
+.article-style a,
+.exp-desc a,
+.photo-license a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--gray-3);
+  padding-bottom: 1px;
+
+  &:hover, &:focus-visible {
+    text-decoration: none;
+    border-bottom-color: var(--gray-1);
+    color: var(--gray-1);
+  }
+}
+
+// Three sizes only
+// ----------------
+// The theme and Bootstrap set many sizes of their own; these bring every
+// remaining element onto the three tokens.
+h1, h2, h3, h4, h5, h6,
+.close, .close span,
+.portrait-title h2,
+.article-title { font-size: var(--fs-3); }
+
+.portrait-title h3,
+.article-metadata,
+.pub-row-heading,
+.modal-body,
+dl, dt, dd, li, p, td, th, label, input, select, textarea { font-size: var(--fs-2); }
+
+.btn, .btn.btn-sm, .btn-links .btn, .btn.btn-page-header, .badge,
+.form-control, .form-control-sm, select option,
+small, pre, code, .hljs,
+.entry-meta, .exp-meta,
+.site-footer, .site-footer p { font-size: var(--fs-1); }
+
 // 12. Remove decorative chrome
 // -----------------------------
-.page-sharer { display: none; }
+.page-sharer, .share-box { display: none; }
 .powered-by:not(.copyright-license-text) { display: none; }
+
+// ─── Text column and margin column (after Tufte) ────────────────────────────
+// On wide screens one vertical line divides the page. Left of it is the text
+// column: bio, education, publications and experience all start on the same
+// left edge and all end at the line. Right of it is the margin column, which
+// holds details: the profile, and the teaser figure of each paper.
+@media (min-width: 992px) {
+  :root {
+    --side: clamp(15rem, 30vw, 20rem);   // margin column
+    --col-gap: 3rem;                     // gutter between text and margin
+  }
+
+  .home-section > .container { max-width: 62rem; padding-left: 2rem; padding-right: 2rem; }
+  .home-section:first-of-type { padding-top: 4.5rem !important; }
+
+  // About: bio and education in the text column, profile in the margin.
+  .wg-about > .container > .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--side);
+    column-gap: var(--col-gap);
+    align-items: start;
+    margin: 0;
+
+    > [class*="col-"] { max-width: none; flex: none; padding: 0; grid-row: 1; }
+    > .col-lg-8 { grid-column: 1; }
+    > .col-lg-4 { grid-column: 2; }
+    > .col-lg-8 > h1 { margin: 0 0 0.75rem !important; line-height: 1.25; }
+  }
+
+  // Margin items line up with the content they belong to, never with a
+  // section heading: paper figures start level with their paper, and the
+  // portrait starts level with the first line of the bio. The offset is the
+  // "Bio" heading (its line plus its bottom margin, both fixed above) and the
+  // gap between the top of a text line and the tops of its capitals.
+  .wg-about > .container > .row > .col-lg-4 {
+    padding-top: calc(var(--fs-3) * 1.25 + 0.75rem + 0.37rem);
+  }
+  .wg-about .article-style { max-width: none; }   // the bio runs to the line
+
+  #profile { text-align: left; }
+  #profile .avatar { margin-left: 0; margin-right: 0; }
+  #profile .network-icon { justify-content: flex-start; padding: 0; margin-left: 0; }
+  #profile .network-icon li { margin: 0; padding: 0; }
+  .portrait-title h2 { line-height: 1.2; margin: 0.9rem 0 0.2rem; }
+
+  // Publications: citation in the text column, figure in the margin.
+  .pub-item { gap: var(--col-gap); }
+  .pub-item-figure { flex: 0 0 var(--side); max-width: none; }
+
+  // Experience: roles in the text column, the company logo in the margin.
+  .experience-item { gap: var(--col-gap); }
+  .exp-logo { flex: 0 0 var(--side); }
+
+  .page-wrapper:has(.home-section) .page-footer .container {
+    max-width: 62rem;
+    padding-left: 2rem;
+    .site-footer, .site-footer p { text-align: left; }
+  }
+}
+
+// ─── Variant: one grammar for every entry ───────────────────────────────────
+// Every entry (a paper, a degree, a job) is read the same way:
+//   first line   — what it is, in bold, flush with the rule;
+//   lines below  — the details, indented, each in its own treatment:
+//                  people in grey (my name bold), institutions in teal,
+//                  dates small and light, links as buttons.
+// Titles are told apart by weight, not size, so the scale is back to three.
+:root { --indent: 1.4rem; }
+
+.pub-item-title a,
+.exp-title {
+  font-size: var(--fs-2) !important;
+  font-weight: 700;
+  color: var(--gray-1) !important;
+}
+.pub-item-title { margin-bottom: 0.1rem; line-height: 1.45; }
+
+.pub-item-venue,
+.pub-item-authors,
+.pub-item .btn-links,
+.exp-desc,
+.ul-edu p.institution { padding-left: var(--indent); }
+
+.pub-item-venue { margin-bottom: 0; }
+.pub-item .btn-links { margin-top: 0.3rem; }
+
+// Experience: title line keeps company and dates beside it; the description
+// sits under it, indented like a paper's details.
+.exp-head { row-gap: 0; }
+.exp-desc { margin-top: 0.1rem; }
+
+// Education: the degree stays regular; the university is its indented detail.
+.ul-edu p.course { font-size: var(--fs-2) !important; font-weight: 400; color: var(--gray-1) !important; }
+.ul-edu li { margin-bottom: 0.6rem; }
+.ul-edu p { margin: 0; }
+
+// The hanging indent now marks where each entry starts, so the vertical rule
+// beside papers and jobs is no longer needed.
+.pub-item,
+.experience-item {
+  border-left: 0;
+  padding-left: 0;
+}
+
+
+// Section spacing
+// ---------------
+// One gap above every section heading: Education (inside the About block),
+// Publications and Experience. Sections add no padding of their own, and the
+// last element of each section adds no margin, so the gap is exactly this.
+:root { --section-gap: 3.3rem; }
+
+.home-section { padding-top: 0 !important; padding-bottom: 0 !important; }
+.home-section:first-of-type { padding-top: 4.5rem !important; }
+.home-section + .home-section { padding-top: var(--section-gap) !important; }
+.home-section:last-of-type { padding-bottom: 3rem !important; }
+
+.wg-about .section-subheading { margin-top: var(--section-gap) !important; }
+
+.wg-about .article-style p:last-child,
+.ul-edu li:last-child,
+.ul-edu li:last-child p:last-child,
+.see-all,
+.experience-item:last-child { margin-bottom: 0 !important; }
+
+.section-heading,
+.section-heading h1 { margin-top: 0 !important; }
+.section-heading { margin-bottom: 0.75rem !important; }
+.section-heading h1 { margin-bottom: 0 !important; }
+
+// Section headings in italic (see --font-section)
+.section-heading h1,
+.wg-about .col-lg-8 > h1,
+.wg-about .section-subheading,
+.universal-wrapper > h1,
+.photo-gallery > h1,
+.portrait-title h2 {          // my name, so it matches the headings beside it
+  font-family: var(--font-section);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+// Buttons sit one ordinary line below the authors, not further. The theme
+// stacks a margin on the row and on each button; this replaces both.
+.pub-item .btn-links { margin-top: 0 !important; padding-top: 0 !important; }
+.pub-item .btn-links .btn { margin-top: 5px !important; margin-bottom: 0 !important; }
+
+// The theme paints the name pure black; give it the headings' colour.
+.portrait-title h2 { color: var(--gray-1); }
+
+// Education entries reuse the Experience classes (see about.html), so a degree
+// reads exactly like a job. Only the list chrome needs resetting here.
+.ul-edu .edu-item { list-style: none; margin: 0; padding: 0; }
+.ul-edu .edu-item + .edu-item { margin-top: 0.9rem; }
+
+// Sub-pages: the name at top left, set as on the homepage, links home. It sits
+// on the same left edge as the page's own content.
+.back-link {
+  text-align: left;
+  padding-top: 2.5rem;
+  padding-bottom: 0.5rem;
+
+  a {
+    font-family: var(--font-section);
+    font-style: italic;
+    font-size: var(--fs-title);
+    color: var(--gray-1);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+
+    &:hover, &:focus-visible { color: var(--gray-1); border-bottom-color: var(--gray-3); }
+  }
+}
+
+// A paper's page is narrower than the other sub-pages; give the name the same
+// box so their left edges match.
+body:has(.article-container) .back-link { max-width: 760px; padding-left: 20px; padding-right: 20px; }
+
+// Publication list: entries start on the heading's edge, not 15px in.
+#container-publications .isotope-item { padding-left: 0; padding-right: 0; }
+
+// A paper's own page (layouts/publication/single.html)
+// ----------------------------------------------------
+.paper-page {
+  .paper-title {
+    font-family: var(--font-section);
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--fs-3);
+    line-height: 1.25;
+    color: var(--gray-1);
+    margin: 0 0 0.6rem;
+    text-wrap: balance;
+  }
+
+  // Details sit on the title's edge here; there is no list to indent within.
+  .pub-item-authors, .btn-links { padding-left: 0 !important; }
+  .paper-venue { margin-bottom: 0.1rem; }
+  .btn-links { display: flex; flex-wrap: wrap; }
+  .btn-links .btn { margin-top: 5px !important; }
+
+  .paper-figure {
+    margin: 2.2rem 0;
+    img { display: block; width: 100%; height: auto; }
+    figcaption { font-size: var(--fs-1); color: var(--gray-3); margin-top: 0.5rem; }
+  }
+
+  // "TL;DR": a quiet label, the size of the name above the page.
+  .paper-section {
+    font-family: var(--font-section);
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--fs-title);
+    color: var(--gray-1);
+    margin: 0 0 0.4rem;
+  }
+  .paper-abstract { color: var(--gray-1); }
+}
+
+// The arrow is set upright in the text face: the italic serif has no arrow of
+// its own style, and an upright arrow reads as "go" rather than as a letter.
+.back-link .back-arrow { font-family: var(--font-text); font-style: normal; margin-right: 0.2em; }
+
+// Experience and Education as aligned columns
+// -------------------------------------------
+// Each section is one grid, so role, company, dates and place start at the
+// same x on every row. The four text columns end at the page's vertical line;
+// the logo sits in the margin column beside them.
+:root { --cell-gap: 1.1rem; }
+
+.exp-grid {
+  display: grid;
+  grid-template-columns:
+    max-content max-content max-content minmax(0, 1fr)   // role, company, dates, place
+    calc(var(--col-gap, 3rem) - 2 * var(--cell-gap))     // makes the gap to the margin column --col-gap
+    var(--side, 15rem);                                  // logos
+  column-gap: var(--cell-gap);
+  align-items: baseline;
+
+  .exp-title   { grid-column: 1; }
+  .exp-company { grid-column: 2; }
+  .exp-dates   { grid-column: 3; }
+  .exp-place   { grid-column: 4; }
+  .exp-desc    { grid-column: 1 / 5; }
+  .exp-logo    { grid-column: 6; align-self: start; padding-top: 0.25rem; }
+
+  .exp-row.group { margin-top: 1.9rem; }                   // a new company
+  .exp-row:not(.first):not(.group) { margin-top: 1rem; }   // the next role at a company
+}
+
+// Education uses the same columns as Experience, without a place.
+.edu-grid {
+  .exp-row.group { margin-top: 1.9rem; }
+}
+
+// Narrow screens: no columns, the same lines as before.
+@media (max-width: 991px) {
+  .exp-grid { display: block; }
+  .exp-grid > span { display: inline; margin-right: var(--cell-gap); }
+  .exp-grid .exp-logo { display: block; margin: 1.9rem 0 0.4rem; }
+  .exp-grid .exp-logo.first { margin-top: 0; }
+  .exp-grid .exp-row.group:not(.exp-logo) { margin-top: 0; }
+  .exp-grid .exp-title:not(.first) { display: inline-block; margin-top: 1rem; }
+  .exp-grid .exp-logo + .exp-title { margin-top: 0; }
+  .exp-grid .exp-desc { display: block; }
+}
+
+// "See all publications": the same link style as "← Alexandru's website" on
+// sub-pages (italic serif, upright arrow), pointing the other way.
+.see-all {
+  margin-top: 0 !important;   // the last paper's own bottom margin is the gap, as between papers
+
+  a {
+    font-family: var(--font-section);
+    font-style: italic;
+    font-size: var(--fs-title);
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--gray-1);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+
+    &:hover, &:focus-visible { color: var(--gray-1); border-bottom-color: var(--gray-3); }
+
+    i { display: none; }
+    &::after { content: "\2192"; font-family: var(--font-text); font-style: normal; margin-left: 0.3em; }
+  }
+}
+
+// Profile spacing. Photo to name and email to links are the same visible gap.
+#profile .portrait-title h2 { margin-top: 0.9rem !important; }
+#profile .network-icon { margin-top: 0.47rem !important; }
+
+// Less white above the page; the photo's top is level with the top of "Bio".
+@media (min-width: 992px) {
+  .home-section:first-of-type { padding-top: 2.5rem !important; }
+  .wg-about > .container > .row > .col-lg-4 { padding-top: 0.42rem !important; }
+}
+
+// Links inside running text keep the colour of that text; the thin underline
+// is what marks them. They darken only on hover.
+.article-style a,
+.exp-desc a { color: inherit !important; }
+.article-style a:hover,
+.exp-desc a:hover { color: var(--gray-1) !important; }
+
+.site-footer p { margin-bottom: 0; }
+
+// Bio set justified. Hyphenation keeps the word spacing even, so the block
+// has two clean edges without loose lines.
+.wg-about .article-style p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-wrap: pretty;   // lets the browser weigh whole paragraphs, which evens out loose lines
+}
+
+// Emphasis in the bio (**DPhil**, **University of Oxford**) is marked with the
+// accent colour, the same teal as institutions elsewhere, rather than bold.
+.wg-about .article-style strong { font-weight: 400; color: var(--accent); }

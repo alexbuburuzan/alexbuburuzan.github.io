@@ -16,7 +16,9 @@
 {{/* The paper itself leads. Upstream renders this second-to-last and labels it
      "DOI"; this override is the only reason the partial is copied locally. */}}
 {{ with $page.Params.doi }}
-<a class="btn btn-outline-primary btn-page-header{{ if $is_list }} btn-sm{{end}}" href="https://doi.org/{{ . }}" target="_blank" rel="noopener">
+{{/* `doi` may be written as a bare DOI or as a full doi.org URL. */}}
+{{ $doi := replaceRE `^https?://(dx\.)?doi\.org/` "" . }}
+<a class="btn btn-outline-primary btn-page-header{{ if $is_list }} btn-sm{{end}}" href="https://doi.org/{{ $doi }}" target="_blank" rel="noopener">
   Paper
 </a>
 {{ end }}

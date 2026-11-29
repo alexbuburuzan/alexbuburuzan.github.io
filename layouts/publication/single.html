@@ -1,0 +1,54 @@
+{{- define "main" -}}
+{{/*
+  A paper's own page, in the same vocabulary as the homepage:
+    title        — italic serif, like every page and section heading;
+    venue line   — short venue in teal, full venue name small and grey
+                   (as a job's company and dates in Experience);
+    authors      — grey, my name bold;
+    links        — the same buttons as on the homepage;
+  then the teaser figure and the TL;DR.
+*/}}
+{{ $figure := (.Resources.ByType "image").GetMatch "*featured*" }}
+
+<div class="pub paper-page">
+  <div class="article-container pt-3">
+
+    <h1 class="paper-title">{{ .Title }}</h1>
+
+    {{ $short := .Params.publication_short }}
+    {{ $long := .Params.publication }}
+    {{ if or $short $long }}
+    <div class="exp-head paper-venue">
+      <span class="exp-company">{{ or $short $long | markdownify }}</span>
+      {{ if and $short $long }}<span class="exp-meta">{{ $long | markdownify }}</span>{{ end }}
+    </div>
+    {{ end }}
+
+    {{ with .Params.authors }}
+    <div class="pub-item-authors">{{ partial "page_metadata_authors" $ }}</div>
+    {{ end }}
+
+    {{ if partial "functions/has_attachments" . }}
+    <div class="btn-links">{{ partial "page_links" (dict "page" . "is_list" 1) }}</div>
+    {{ end }}
+
+    {{ with $figure }}
+    {{ $img := .Fit "1440x5000 webp q85" }}
+    <figure class="paper-figure">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+           alt="{{ with $.Params.image.alt_text }}{{ . }}{{ else }}Figure from “{{ $.Title }}”{{ end }}">
+      {{ with $.Params.image.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+    </figure>
+    {{ end }}
+
+    {{ with .Params.abstract }}
+    <h2 class="paper-section">{{ i18n "abstract" }}</h2>
+    <div class="article-style paper-abstract">{{ . | markdownify }}</div>
+    {{ end }}
+
+    {{ with .Content }}<div class="article-style">{{ . }}</div>{{ end }}
+
+    {{ partial "page_footer" . }}
+  </div>
+</div>
+{{- end -}}
