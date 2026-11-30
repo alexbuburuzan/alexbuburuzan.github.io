@@ -732,24 +732,15 @@ body:has(.article-container) .back-link { max-width: 760px; padding-left: 20px; 
   .exp-desc    { grid-column: 1 / 5; }
   .exp-logo    { grid-column: 6; align-self: start; padding-top: 0.25rem; }
 
-  .exp-row.group { margin-top: 1.9rem; }                   // a new company
-  .exp-row:not(.first):not(.group) { margin-top: 1rem; }   // the next role at a company
-}
-
-// Education uses the same columns as Experience, without a place.
-.edu-grid {
-  .exp-row.group { margin-top: 1.9rem; }
+  .exp-row:not(.first) { margin-top: 1rem; }   // one gap before every role or degree
 }
 
 // Narrow screens: no columns, the same lines as before.
 @media (max-width: 991px) {
   .exp-grid { display: block; }
   .exp-grid > span { display: inline; margin-right: var(--cell-gap); }
-  .exp-grid .exp-logo { display: block; margin: 1.9rem 0 0.4rem; }
-  .exp-grid .exp-logo.first { margin-top: 0; }
-  .exp-grid .exp-row.group:not(.exp-logo) { margin-top: 0; }
+  // Same 1rem gap as the wide grid (the title carries it; the other spans are inline).
   .exp-grid .exp-title:not(.first) { display: inline-block; margin-top: 1rem; }
-  .exp-grid .exp-logo + .exp-title { margin-top: 0; }
   .exp-grid .exp-desc { display: block; }
 }
 
