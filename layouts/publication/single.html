@@ -34,6 +34,8 @@
 
     {{ with $figure }}
     {{ $img := .Fit "1440x5000 webp q85" }}
+    {{/* an animated figure (figure_animation, see views/pub_item.html) is served as is */}}
+    {{ with $.Params.figure_animation }}{{ with $.Resources.GetMatch . }}{{ $img = . }}{{ end }}{{ end }}
     <figure class="paper-figure">
       <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
            alt="{{ with $.Params.image.alt_text }}{{ . }}{{ else }}Figure from “{{ $.Title }}”{{ end }}">
