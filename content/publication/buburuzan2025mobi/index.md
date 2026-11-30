@@ -15,6 +15,7 @@ abstract: |
   MObI enables realistic, controllable insertion of objects, jointly, in both camera and lidar, using a single reference image.
 url_code: https://github.com/alexbuburuzan/MObI
 video: /mobi/teaser_video.mp4
+figure_animation: anim.gif
 links:
   - name: Website
     url: /mobi/

@@ -8,6 +8,10 @@
   Params:
     item        the publication page
     show_figure whether to render the featured image alongside the citation
+
+  A publication whose front matter sets `figure_animation` (an animated GIF in
+  its page bundle, e.g. anim.gif) shows that file as is, unprocessed so it keeps
+  its frames, in place of the featured image. featured.png stays the og:image.
 */}}
 
 {{ $item := .item }}
@@ -23,8 +27,13 @@
 
 {{ $figure := "" }}
 {{ if $show_figure }}
-  {{ with ($item.Resources.ByType "image").GetMatch "*featured*" }}
-    {{ $figure = .Fit "1400x800 webp q85" }}
+  {{ with $item.Params.figure_animation }}
+    {{ $figure = $item.Resources.GetMatch . }}
+  {{ end }}
+  {{ if not $figure }}
+    {{ with ($item.Resources.ByType "image").GetMatch "*featured*" }}
+      {{ $figure = .Fit "1400x800 webp q85" }}
+    {{ end }}
   {{ end }}
 {{ end }}
 
