@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coming soon</title>
+<meta name="claude:search" content="A quiet holding page. A signer on an off-white ground slowly signs hello and welcome in a loop, the two signs underlined above her as she makes them, over the words coming soon. Like a teaser or launch placeholder.">
+<meta name="description" content="Coming soon.">
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital@1&family=Libertinus+Sans:wght@700&display=swap">
+<style>
+/* VOICE occasion, hushed
+   IDEA a signer greeting you at a closed door, and nothing more
+   PICTURE the generated signer, large, on the video's own ground so she floats
+   COLOUR the video's off-white #fbfbfb, grey italic for the two words
+   TYPE Libertinus Serif italic
+   LAYOUT one screen, a single column: signer, then "Coming soon" */
+:root{color-scheme:light;--bg:#fbfbfb;--ink:#1a1a1a;--note:#8a8a8a;--teal:#426C73}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1rem,3svh,2rem);padding-block:4svh;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.who{width:min(64svh,88vw);aspect-ratio:1;cursor:pointer}
+.who video{width:100%;height:100%;display:block;object-fit:contain;background:var(--bg)}
+.gl{display:flex;gap:.2rem 1.4rem;margin-bottom:calc(-1*clamp(.4rem,1.5svh,1rem));font:700 clamp(.95rem,2.1svh,1.2rem)/1.3 "Libertinus Sans",Optima,"Gill Sans",sans-serif}
+.ch{padding:.15rem .1rem;letter-spacing:.03em;color:var(--ink);box-shadow:inset 0 -2px 0 transparent;transition:box-shadow .15s}
+.ch.now{box-shadow:inset 0 -2px 0 var(--teal)}
+p{margin:0;font:italic 400 clamp(1.1rem,2.6svh,1.45rem)/1.2 "Libertinus Serif",Palatino,Georgia,serif;color:var(--note);letter-spacing:.02em}
+</style>
+</head>
+<body>
+<main>
+<div class="gl" aria-label="Glosses: HELLO, WELCOME"><span class="ch" data-a=".08" data-b=".9">HELLO</span><span class="ch" data-a=".9" data-b="1.54">WELCOME</span></div>
+<div class="who" title="Play again">
+<video id="v" src="media/bsl_P02__hello_welcome_s1.mp4" muted playsinline preload="auto" aria-label="A signer signs a greeting"></video>
+</div>
+<p>Coming soon</p>
+</main>
+<script>
+{
+const v=document.getElementById('v');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* no stop: she fades out over the last half second while still moving, the video restarts unseen,
+   and she fades back in while already signing. The first pass starts fully visible. */
+const g=[...document.querySelectorAll('.ch')];/* sign spans in video time: HELLO .08-.9 s, WELCOME .9-1.54 s */
+/* half speed; the fades are in video time, so 0.7 s out and 0.6 s in */
+v.defaultPlaybackRate=.5;v.playbackRate=.5;
+const OUT=.35,IN=.3,ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+let again=false;
+const play=()=>{v.playbackRate=.5;const p=v.play();if(p)p.catch(()=>{})};
+const tick=()=>{const c=v.currentTime,d=v.duration||1.62;
+  let o=still?1:ease((d-c)/OUT);if(again)o=Math.min(o,ease(c/IN));
+  v.style.opacity=o.toFixed(3);
+  g.forEach(s=>s.classList.toggle('now',c>=+s.dataset.a&&c<+s.dataset.b));requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+const go=()=>{again=false;v.currentTime=0;play()};
+v.addEventListener('ended',()=>{if(still)return;again=true;v.currentTime=0;play()});
+document.querySelector('.who').addEventListener('click',()=>{if(v.paused)go()});
+if(!still){if(v.readyState>=3)setTimeout(go,700);else v.addEventListener('canplaythrough',()=>setTimeout(go,700),{once:true})}
+}
+</script>
+</body>
+</html>
