@@ -8,7 +8,6 @@
 <meta name="description" content="Coming soon.">
 <meta name="robots" content="noindex">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital@1&family=Libertinus+Sans:wght@700&display=swap">
 <style>
 /* VOICE occasion, hushed
    IDEA a signer greeting you at a closed door, and nothing more
@@ -16,6 +15,9 @@
    COLOUR the video's off-white #fbfbfb, grey italic for the two words
    TYPE Libertinus Serif italic
    LAYOUT one screen, a single column: signer, then "Coming soon" */
+/* the site's own Libertinus files (scripts/check-fonts.py: the Google Fonts build has no GSUB) */
+@font-face{font-family:"Libertinus Serif";font-weight:400;font-style:italic;font-display:swap;src:url("/fonts/LibertinusSerif-Italic.woff2") format("woff2")}
+@font-face{font-family:"Libertinus Sans";font-weight:700;font-style:normal;font-display:swap;src:url("/fonts/LibertinusSans-Bold.woff2") format("woff2")}
 :root{color-scheme:light;--bg:#fbfbfb;--ink:#1a1a1a;--note:#8a8a8a;--teal:#426C73}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
