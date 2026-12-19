@@ -142,18 +142,12 @@ h1, h2, h3, h4, h5, .portrait-title h2 { font-weight: 400; font-synthesis: none;
   margin: 1rem 0 0;
 
   li { display: inline; }
+  li:hover { transform: none; }   // the theme enlarges these 1.2x on hover; the underline is the only hover cue
 
   a {
     font-size: var(--fs-2);
     color: inherit;
-    text-decoration: none;
-    border-bottom: 1px solid var(--gray-3);
-    padding-bottom: 1px;
-
-    &:hover {
-      border-bottom-color: var(--gray-1);
-      color: var(--gray-1);
-    }
+    &:hover { color: var(--gray-1); }
   }
 }
 
@@ -246,7 +240,7 @@ h1, h2, h3, h4, h5, .portrait-title h2 { font-weight: 400; font-synthesis: none;
 
 .pub-item-authors {
   font-size: var(--fs-2);
-  color: var(--gray-2);
+  color: var(--gray-3);   // light, so my name (darkest) stands out without bold
 }
 
 // Below the breakpoint the figure stacks under the citation at full width
@@ -272,7 +266,8 @@ h1, h2, h3, h4, h5, .portrait-title h2 { font-weight: 400; font-synthesis: none;
 
 .stream-meta { font-size: var(--fs-2); }
 
-.author-highlighted { font-weight: 700; }
+// My name: the darkest ink in a light-grey author list, not bold.
+.author-highlighted { font-weight: 400; color: var(--gray-1); }
 
 .badge-light {
   background: none;
@@ -437,28 +432,52 @@ ul.ul-edu li .description p.institution {
   font-size: var(--fs-2);
   color: var(--gray-3);
 
-  a { color: var(--gray-3); text-decoration: underline; }
+  a { color: var(--gray-3); }
 }
 
 @media (max-width: 480px) {
   .photo-frame { height: 65vh; }
 }
 
-// Links in running text get the same thin grey underline as the profile
-// links (CV, LinkedIn, …), so every underline on the site is one weight.
-.article-style a,
-.exp-desc a,
-.photo-license a {
-  text-decoration: none;
-  border-bottom: 1px solid var(--gray-3);
-  padding-bottom: 1px;
+// Links: one cue everywhere
+// --------------------------
+// An underline means a link, and nothing else is underlined; colour never
+// marks a link (teal stays the colour of institutions and venues). The line is
+// a real underline, thin, set off from the text and broken around descenders,
+// grey at rest; on hover the text darkens and the line doubles. The only links
+// without it are the boxed buttons and the arrow links, whose box or arrow
+// already says "link".
+%site-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: #b3b3b3;   // pale at rest, as on five.ai; dark on hover
+  text-decoration-skip-ink: auto;
+  border-bottom: 0;
+  padding-bottom: 0;
+  transition: text-decoration-color .15s, color .15s;
 
   &:hover, &:focus-visible {
-    text-decoration: none;
-    border-bottom-color: var(--gray-1);
-    color: var(--gray-1);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--gray-1);
   }
 }
+.article-style a:not(.btn),
+.exp-desc a,
+.photo-license a,
+.network-icon a,
+.exp-company a,
+.pub-item-title a,
+.portrait-title h3 a { @extend %site-link; }
+.article-style a:not(.btn):hover,
+.exp-desc a:hover,
+.network-icon a:hover,
+.pub-item-title a:hover,
+.portrait-title h3 a:hover { color: var(--gray-1) !important; }
+// Teal links keep their teal; the line is a pale teal that darkens to teal.
+.exp-company a { text-decoration-color: rgba(85, 140, 140, .45);
+  &:hover, &:focus-visible { text-decoration-color: var(--accent); } }
 
 // Three sizes only
 // ----------------
@@ -554,10 +573,12 @@ small, pre, code, .hljs,
 // Titles are told apart by weight, not size, so the scale is back to three.
 :root { --indent: 1.4rem; }
 
+// Titles are told apart by being darkest and first, not by weight: paper
+// titles carry the link underline, and bold beside it was too loud.
 .pub-item-title a,
 .exp-title {
   font-size: var(--fs-2) !important;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--gray-1) !important;
 }
 .pub-item-title { margin-bottom: 0.1rem; line-height: 1.45; }
@@ -654,9 +675,11 @@ small, pre, code, .hljs,
     font-size: var(--fs-title);
     color: var(--gray-1);
     text-decoration: none;
-    border-bottom: 1px solid transparent;
+    // Arrow links: the arrow is the cue at rest; hover adds the site's underline.
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
 
-    &:hover, &:focus-visible { color: var(--gray-1); border-bottom-color: var(--gray-3); }
+    &:hover, &:focus-visible { color: var(--gray-1); text-decoration: underline; text-decoration-color: var(--gray-3); }
   }
 }
 
@@ -709,60 +732,53 @@ body:has(.article-container) .back-link { max-width: 760px; padding-left: 20px; 
 // its own style, and an upright arrow reads as "go" rather than as a letter.
 .back-link .back-arrow { font-family: var(--font-text); font-style: normal; margin-right: 0.2em; }
 
-// Experience and Education as aligned columns
-// -------------------------------------------
-// Each section is one grid, so role, company, dates and place start at the
-// same x on every row. The four text columns end at the page's vertical line;
-// the logo sits in the margin column beside them.
-:root { --cell-gap: 1.1rem; }
+// Experience and Education: the same grammar as a paper
+// ------------------------------------------------------
+// A paper reads title / venue (teal) / authors (grey). A role or degree reads
+// the same way: the title on its own line, then indented the institution
+// (teal), dates and place (light grey) on one line, then the description.
+// Nothing is bold; hierarchy comes from colour, indent and space, so the three
+// sections share one rhythm and no column leaves a hole beside a short title.
+:root { --cell-gap: 0.9rem; }
 
+// The whole entry is indented and the title hangs out of it, so a meta line
+// that wraps on a phone stays on the indent.
 .exp-grid {
-  display: grid;
-  grid-template-columns:
-    max-content max-content max-content minmax(0, 1fr)   // role, company, dates, place
-    calc(var(--col-gap, 3rem) - 2 * var(--cell-gap))     // makes the gap to the margin column --col-gap
-    var(--side, 15rem);                                  // logos
-  column-gap: var(--cell-gap);
-  align-items: baseline;
+  display: block;
+  padding-left: var(--indent);
 
-  .exp-title   { grid-column: 1; }
-  .exp-company { grid-column: 2; }
-  .exp-dates   { grid-column: 3; }
-  .exp-place   { grid-column: 4; }
-  .exp-desc    { grid-column: 1 / 5; }
-  .exp-logo    { grid-column: 6; align-self: start; padding-top: 0.25rem; }
+  > span { display: inline; }
+  .exp-title { display: block; margin-left: calc(-1 * var(--indent)); margin-bottom: 0.1rem; }
+  .exp-company { margin-right: var(--cell-gap); }
+  .exp-dates { margin-right: var(--cell-gap); }
+  .exp-company, .exp-dates, .exp-place { font-size: var(--fs-2); }
+  .exp-desc { display: block; margin-top: 0.1rem; padding-left: 0 !important; }
+  .exp-logo { display: none; }
 
-  .exp-row:not(.first) { margin-top: 1rem; }   // one gap before every role or degree
+  .exp-title:not(.first) { margin-top: 1.4rem; }   // the gap between papers
 }
+// No figures beside roles and degrees, so their lines may run into the empty
+// margin column: a one-sentence description stays on one line.
 
-// Narrow screens: no columns, the same lines as before.
-@media (max-width: 991px) {
-  .exp-grid { display: block; }
-  .exp-grid > span { display: inline; margin-right: var(--cell-gap); }
-  // Same 1rem gap as the wide grid (the title carries it; the other spans are inline).
-  .exp-grid .exp-title:not(.first) { display: inline-block; margin-top: 1rem; }
-  .exp-grid .exp-desc { display: block; }
-}
-
-// "See all publications": the same link style as "← Alexandru's website" on
-// sub-pages (italic serif, upright arrow), pointing the other way.
+// "See all publications": an ordinary link, the last line of the list. It is
+// set flush with the paper titles (it belongs to the list, not to the last
+// paper) in the body font with the site's underline; the italic serif made it
+// read as another section heading. The arrow sits outside the underline.
 .see-all {
   margin-top: 0 !important;   // the last paper's own bottom margin is the gap, as between papers
 
   a {
-    font-family: var(--font-section);
-    font-style: italic;
-    font-size: var(--fs-title);
+    @extend %site-link;
+    font-family: var(--font-text);
+    font-style: normal;
+    font-size: var(--fs-2);
     text-transform: none;
     letter-spacing: 0;
     color: var(--gray-1);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-
-    &:hover, &:focus-visible { color: var(--gray-1); border-bottom-color: var(--gray-3); }
 
     i { display: none; }
-    &::after { content: "\2192"; font-family: var(--font-text); font-style: normal; margin-left: 0.3em; }
+    // Shifted, not margined: a margin would carry the link's underline into the gap.
+    &::after { content: "\2192"; display: inline-block; text-decoration: none; position: relative; left: 0.35em; }
   }
 }
 
