@@ -12,7 +12,7 @@ external_link: https://www.five.ai/research/five-vla   # the title goes here, no
 publication: Conference on Neural Information Processing Systems
 publication_short: NeurIPS 2026
 abstract: |
-  FIVE-VLA is a 641M-parameter vision-language-action model for driving that pairs an efficient high-resolution vision encoder with Recurrent Action Memory, a lightweight module conditioning action prediction on previous action tokens. It completes ~10% more routes without infractions on Bench2Drive than the previous state-of-the-art VLA while running 8-30x faster.
+  FIVE-VLA is a 641M-parameter vision-language-action model for driving that pairs an efficient high-resolution vision encoder with Recurrent Action Memory, a lightweight module conditioning action prediction on previous action tokens. It completes ~10 percentage points more routes without infractions on Bench2Drive than the previous state-of-the-art VLA while running 8-30x faster.
 links:
   - name: Website
     url: https://www.five.ai/research/five-vla
