@@ -552,9 +552,12 @@ small, pre, code, .hljs,
 
   // Publications: citation in the text column, figure in the margin.
   .pub-item { gap: var(--col-gap); }
-  // Every figure gets the space of the tallest one on the homepage (1600 x 720), so the papers follow
-  // each other at equal steps whatever their figure's own shape; a taller figure still makes its row taller.
-  .pub-item-figure { flex: 0 0 var(--side); max-width: none; aspect-ratio: 1600 / 720; }
+  // The space from a paper's buttons to the next title is one fixed size, whatever the title's length or
+  // the figure's shape. It is large enough for the homepage's figures (up to 1600 x 720) beside a one-line
+  // title; only a taller figure (two older papers on /publication/) still pushes the next paper down.
+  .pub-item.pub-item { margin-bottom: 0 !important; }
+  .pub-item-body { padding-bottom: 4rem; }
+  .pub-item-figure { flex: 0 0 var(--side); max-width: none; margin-bottom: 1.1rem; }
 
   // Experience: roles in the text column, the company logo in the margin.
   .experience-item { gap: var(--col-gap); }
