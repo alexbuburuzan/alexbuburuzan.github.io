@@ -17,11 +17,11 @@ links:
     url: /orlando/
 # A click on the title or the video goes straight to the project page.
 external_link: /orlando/
-# Four paintings signing one sentence, at half speed, in place of the teaser in the lists
+# Three paintings signing one sentence, at half speed, in place of the teaser in the lists
 # (rendered by ~/promote/Orlando/teaser/home_wall.py).
 figure_video: paintings.mp4
 figure_poster: paintings_poster.jpg
-figure_alt: "The Mona Lisa, Baldassare Castiglione, Rembrandt and Lucrezia Panciatichi signing the same British Sign Language sentence"
+figure_alt: "The Mona Lisa, Baldassare Castiglione and Rembrandt signing the same British Sign Language sentence"
 date: 2026-12-22
 draft: false
 featured: false
