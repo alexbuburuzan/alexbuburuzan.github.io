@@ -14,8 +14,8 @@
   its frames, in place of the featured image. featured.png stays the og:image.
 
   `figure_video` (an mp4 in the bundle, with `figure_poster` and `figure_alt`)
-  does the same with a silent looping video; it stays on its poster for readers
-  who ask for reduced motion.
+  does the same with a silent looping video; readers who ask for reduced motion see
+  its poster. `figure_fallback` (an animated .webp) replaces it where autoplay is refused.
 
   `external_link` sends the title and the figure there instead of the paper's
   own page, always in a new tab; it may be a path on this site (e.g. /orlando/).
@@ -80,7 +80,17 @@
     <a href="{{ $link }}" {{ $target | safeHTMLAttr }} aria-label="{{ $item.Title }}">
       <video src="{{ $video.RelPermalink }}"{{ with $poster }} poster="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"{{ end }}
              aria-label="{{ $item.Params.figure_alt | default $item.Title }}" muted loop playsinline autoplay preload="metadata"></video>
-      <script>(function(v){if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}})(document.currentScript.previousElementSibling);</script>
+      {{- $fall := "" }}{{ with $item.Params.figure_fallback }}{{ with $item.Resources.GetMatch . }}{{ $fall = .RelPermalink }}{{ end }}{{ end }}
+      <script>(function(v,moving,still){
+        // The video sits in a link, so a play button on it would only open the link: when the phone does not let it play
+        // by itself, an animated picture of the same takes its place (or the still one, for readers who ask for reduced motion).
+        function swap(src){if(!src||!v.parentNode)return;var i=new Image();i.src=src;i.width=v.width;i.height=v.height;i.alt=v.getAttribute("aria-label")||"";v.parentNode.replaceChild(i,v);}
+        if(matchMedia("(prefers-reduced-motion: reduce)").matches){swap(still);return;}
+        function go(){if(!v.parentNode||!v.paused||document.hidden)return;var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==="NotAllowedError")swap(moving);});}
+        go();["loadeddata","canplay"].forEach(function(e){v.addEventListener(e,go);});
+        document.addEventListener("visibilitychange",go);addEventListener("pageshow",go);
+        if("IntersectionObserver" in window)new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting)go();}).observe(v);
+      })(document.currentScript.previousElementSibling,"{{ $fall }}","{{ with $poster }}{{ .RelPermalink }}{{ end }}");</script>
     </a>
   </div>
   {{ else }}{{ with $figure }}

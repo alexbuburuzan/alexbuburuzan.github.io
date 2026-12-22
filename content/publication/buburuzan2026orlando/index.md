@@ -21,6 +21,7 @@ external_link: /orlando/
 # (rendered by ~/promote/Orlando/teaser/home_wall.py).
 figure_video: paintings.mp4
 figure_poster: paintings_poster.jpg
+figure_fallback: paintings.webp   # the same as an animated picture, for phones that refuse autoplay (Low Power Mode)
 figure_alt: "The Mona Lisa, Baldassare Castiglione and Rembrandt signing the same British Sign Language sentence"
 date: 2026-12-22
 draft: false
