@@ -848,7 +848,7 @@ p:not(.links) a:hover,p:not(.links) a:focus-visible{text-decoration-thickness:2p
 <h1><span class="mark big"><span style="--k:0.000">O</span><span style="--k:0.167">r</span><span style="--k:0.333">l</span><span style="--k:0.500">a</span><span style="--k:0.667">n</span><span style="--k:0.833">d</span><span style="--k:1.000">o</span></span><span class="title">One Video Generator for Sign Language Production and Understanding</span></h1>
 <p class="by"><span><a href="https://alexbubu.com/" target="_blank" rel="noopener">Alexandru Buburuzan</a><sup>1</sup>,</span> <span><a href="https://ryaniswong.com/" target="_blank" rel="noopener">Ryan Wong</a><sup>1</sup>,</span> <span><a href="https://puneetdokania.github.io/" target="_blank" rel="noopener">Puneet K. Dokania</a><sup>2</sup>,</span> <span><a href="https://www.robots.ox.ac.uk/~az/" target="_blank" rel="noopener">Andrew Zisserman</a><sup>1</sup></span></p>
 <p class="aff"><span><sup>1</sup>Visual Geometry Group, University of Oxford</span><span><sup>2</sup>Torr Vision Group, University of Oxford</span></p>
-<p class="links"><a href="https://arxiv.org/abs/2612.31740">Paper</a><span>Code and weights (23 December)</span><a href="/publication/buburuzan2026orlando/cite.bib">BibTeX</a></p>
+<p class="links"><a href="https://arxiv.org/abs/2612.31740" target="_blank" rel="noopener">Paper</a><span>Code and weights (23 December)</span><a href="/publication/buburuzan2026orlando/cite.bib" class="bibopen" role="button" aria-haspopup="dialog">BibTeX</a></p>
 </div>
 <div class="hwel"><div class="ex n1 solo chips welcome" data-ts="1" data-dur="1.620" data-g='[["HELLO", 0.08, 0.9], ["WELCOME", 0.9, 1.54]]'><div class="gl top" data-lang="BSL" aria-hidden="true"></div><div class="panels"><div class="duo"><img class="ref" src="media/ref_P02.jpg" alt="Reference image" loading="lazy"><video class="v" src="media/bsl_P02__hello_welcome_s1.mp4" poster="media/p_bsl_P02__hello_welcome_s1.jpg" muted playsinline preload="metadata" ></video></div></div></div></div>
 </header>
@@ -1362,5 +1362,42 @@ The paintings are credited where they appear.</p></div></section>
   if (y) y.addEventListener('click', function(){ set(false); });
 })();
 </script>
+<dialog class="cite" id="cite" aria-labelledby="cite-t"><div class="ci">
+<div class="chd"><h2 id="cite-t">Cite</h2><button type="button" class="cx" aria-label="Close">×</button></div>
+<pre><code>@article{buburuzan2026orlando,
+  title={{Orlando}: One Video Generator for Sign Language Production and Understanding},
+  author={Buburuzan, Alexandru and Wong, Ryan and Dokania, Puneet K. and Zisserman, Andrew},
+  journal={arXiv preprint arXiv:2612.31740},
+  year={2026}
+}</code></pre>
+<div class="cft"><button type="button" class="cc">Copy</button><a href="/publication/buburuzan2026orlando/cite.bib" download="orlando.bib">Download</a></div></div></dialog>
+<style>
+.cite{border:1px solid rgba(0,0,0,.2);border-radius:6px;padding:0;margin:2.2rem auto auto;width:min(50rem,calc(100vw - 2rem));max-width:none;background:#fff;color:var(--ink)}
+.cite::backdrop{background:rgba(0,0,0,.5)}
+.cite .ci{padding:1.2rem 1.4rem 1.3rem}
+.cite .chd{display:flex;justify-content:space-between;align-items:center}
+.cite h2{font:italic 400 1.6rem/1.2 var(--serif);margin:0;color:var(--ink)}
+.cite .cx{border:0;background:none;font:400 1.7rem/1 var(--sans);color:var(--note);padding:.1rem .3rem;margin-right:-.3rem;cursor:pointer}.cite .cx:hover{color:var(--ink)}
+.cite pre{margin:1.3rem 0 1.5rem;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .88rem/1.65 "Libertinus Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--body)}
+.cite pre code{font:inherit}
+.cite .cft{display:flex;justify-content:flex-end;gap:.5rem}
+.cite .cft>*{border:1px solid #545454;border-radius:.25rem;color:#545454;background:none;padding:.45rem .7rem;font:400 .93rem/1 var(--sans);text-decoration:none;cursor:pointer;transition:color .15s ease-in-out,background-color .15s ease-in-out}
+.cite .cft>*:hover,.cite .cft>*:focus-visible{background:#545454;color:#fff}
+</style>
+<script>(function(){
+  var d = document.getElementById('cite'), a = document.querySelector('a.bibopen');
+  if (!d || !a || !d.showModal) return;   // very old browser: the link gives the file
+  var c = d.querySelector('.cc'), t = 0;
+  function lock(on){ document.documentElement.style.overflow = on ? 'hidden' : ''; }
+  a.addEventListener('click', function(e){ if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); d.showModal(); lock(true); c.focus({preventScroll: true}); });
+  a.addEventListener('keydown', function(e){ if (e.key === ' '){ e.preventDefault(); a.click(); } });
+  d.querySelector('.cx').addEventListener('click', function(){ d.close(); });
+  d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
+  d.addEventListener('close', function(){ lock(false); clearTimeout(t); c.textContent = 'Copy'; });
+  c.addEventListener('click', function(){
+    var code = d.querySelector('code'), done = function(){ c.textContent = 'Copied'; clearTimeout(t); t = setTimeout(function(){ c.textContent = 'Copy'; }, 1800); };
+    var old = function(){ var r = document.createRange(), s = getSelection(); r.selectNodeContents(code); s.removeAllRanges(); s.addRange(r); if (document.execCommand('copy')){ s.removeAllRanges(); done(); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code.textContent + '\n').then(done, old); else old(); });
+})();</script>
 </body>
 </html>

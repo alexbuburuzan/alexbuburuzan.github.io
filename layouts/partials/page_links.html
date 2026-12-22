@@ -164,6 +164,7 @@
     {{ else }}
       {{ $link = $link | relURL }}
     {{ end }}
+    {{ $target = "target=\"_blank\" rel=\"noopener\"" }}   {{/* project pages on this site open in a new tab too */}}
   {{ else if in (slice "http" "https") $scheme }}
     {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
   {{ end }}

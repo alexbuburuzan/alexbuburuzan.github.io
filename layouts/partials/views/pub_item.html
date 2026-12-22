@@ -18,7 +18,7 @@
   who ask for reduced motion.
 
   `external_link` sends the title and the figure there instead of the paper's
-  own page; a path on this site (e.g. /orlando/) opens in the same tab.
+  own page, always in a new tab; it may be a path on this site (e.g. /orlando/).
 */}}
 
 {{ $item := .item }}
@@ -33,6 +33,7 @@
     {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
   {{ else }}
     {{ $link = . | relURL }}
+    {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
   {{ end }}
 {{ end }}
 
