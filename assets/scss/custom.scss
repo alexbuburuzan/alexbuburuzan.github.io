@@ -446,8 +446,7 @@ ul.ul-edu li .description p.institution {
 // marks a link (teal stays the colour of institutions and venues). The line is
 // a real underline, thin, set off from the text and broken around descenders,
 // grey at rest; on hover the text darkens and the line doubles. The only links
-// without it are the boxed buttons and the arrow links, whose box or arrow
-// already says "link".
+// without it are the boxed buttons, whose box already says "link".
 %site-link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -680,12 +679,9 @@ small, pre, code, .hljs,
     font-style: italic;
     font-size: var(--fs-title);
     color: var(--gray-1);
-    text-decoration: none;
-    // Arrow links: the arrow is the cue at rest; hover adds the site's underline.
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
+    @extend %site-link;   // the arrow sits outside the line, as in "See all publications"
 
-    &:hover, &:focus-visible { color: var(--gray-1); text-decoration: underline; text-decoration-color: var(--gray-3); }
+    &:hover, &:focus-visible { color: var(--gray-1); }
   }
 }
 
@@ -736,7 +732,7 @@ body:has(.article-container) .back-link { max-width: 760px; padding-left: 20px; 
 
 // The arrow is set upright in the text face: the italic serif has no arrow of
 // its own style, and an upright arrow reads as "go" rather than as a letter.
-.back-link .back-arrow { font-family: var(--font-text); font-style: normal; margin-right: 0.2em; }
+.back-link .back-arrow { display: inline-block; font-family: var(--font-text); font-style: normal; margin-right: 0.4em; }
 
 // Experience and Education: the same grammar as a paper
 // ------------------------------------------------------
