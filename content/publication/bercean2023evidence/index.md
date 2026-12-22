@@ -17,6 +17,7 @@ authors:
   - Alexandru Buburuzan
   - Marius Marcu & Florin Birsasteanu
 doi: https://doi.org/10.1038/s41598-023-31910-3
+external_link: https://doi.org/10.1038/s41598-023-31910-3   # the title goes here, not to the paper's own page
 publication: Nature Scientific Reports
 publication_short: Nature Scientific Reports 2023
 abstract: |

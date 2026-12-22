@@ -9,6 +9,7 @@ authors:
   - Puneet K. Dokania
   - Romain Mueller
 doi: http://dx.doi.org/10.48550/arXiv.2501.03173
+external_link: /mobi/   # the title goes here, not to the paper's own page
 publication: CVPR Workshop on Data-Driven Autonomous Driving Simulation
 publication_short: CVPR DDADS 2025
 abstract: |

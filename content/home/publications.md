@@ -16,7 +16,7 @@ content:
     exclude_featured: false
     exclude_future: false
     exclude_past: false
-  count: 3
+  count: 4   # down to MObI; the older papers are on /publication/
   offset: 0
   order: desc
 design:

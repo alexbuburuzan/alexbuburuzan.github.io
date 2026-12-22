@@ -218,7 +218,8 @@ h1, h2, h3, h4, h5, .portrait-title h2 { font-weight: 400; font-synthesis: none;
   flex: 0 0 auto;
   max-width: 350px;
 
-  img {
+  img,
+  video {
     max-width: 100%;
     height: auto;
     object-fit: contain;

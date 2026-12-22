@@ -11,6 +11,7 @@ authors:
   - Dan Costachescu
   - Marius Marcu
 doi: https://doi.org/10.1109/SMC53992.2023.10394376
+external_link: https://doi.org/10.1109/SMC53992.2023.10394376   # the title goes here, not to the paper's own page
 publication: IEEE SMC 2023 Conference
 publication_short: IEEE SMC 2023
 abstract: |

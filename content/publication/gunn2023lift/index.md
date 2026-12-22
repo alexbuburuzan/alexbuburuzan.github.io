@@ -11,6 +11,7 @@ authors:
   - John Redford
   - Romain Mueller
 doi: https://doi.org/10.48550/arXiv.2312.14919
+external_link: https://doi.org/10.48550/arXiv.2312.14919   # the title goes here, not to the paper's own page
 publication: CVPR Workshop on Autonomous Driving (WAD)
 publication_short: CVPR WAD 2024
 abstract: |

@@ -12,6 +12,13 @@
   A publication whose front matter sets `figure_animation` (an animated GIF in
   its page bundle, e.g. anim.gif) shows that file as is, unprocessed so it keeps
   its frames, in place of the featured image. featured.png stays the og:image.
+
+  `figure_video` (an mp4 in the bundle, with `figure_poster` and `figure_alt`)
+  does the same with a silent looping video; it stays on its poster for readers
+  who ask for reduced motion.
+
+  `external_link` sends the title and the figure there instead of the paper's
+  own page; a path on this site (e.g. /orlando/) opens in the same tab.
 */}}
 
 {{ $item := .item }}
@@ -21,12 +28,20 @@
 {{ $link := $item.RelPermalink }}
 {{ $target := "" }}
 {{ with $item.Params.external_link }}
-  {{ $link = . }}
-  {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+  {{ if (urls.Parse .).Scheme }}
+    {{ $link = . }}
+    {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+  {{ else }}
+    {{ $link = . | relURL }}
+  {{ end }}
 {{ end }}
 
 {{ $figure := "" }}
+{{ $video := "" }}
+{{ $poster := "" }}
 {{ if $show_figure }}
+  {{ with $item.Params.figure_video }}{{ $video = $item.Resources.GetMatch . }}{{ end }}
+  {{ with $item.Params.figure_poster }}{{ $poster = $item.Resources.GetMatch . }}{{ end }}
   {{ with $item.Params.figure_animation }}
     {{ $figure = $item.Resources.GetMatch . }}
   {{ end }}
@@ -37,7 +52,7 @@
   {{ end }}
 {{ end }}
 
-<div class="pub-item{{ if $figure }} has-figure{{ end }}">
+<div class="pub-item{{ if or $video $figure }} has-figure{{ end }}">
 
   <div class="pub-item-body">
     <div class="pub-item-title">
@@ -59,13 +74,21 @@
     {{ end }}
   </div>
 
-  {{ with $figure }}
+  {{ if $video }}
+  <div class="pub-item-figure">
+    <a href="{{ $link }}" {{ $target | safeHTMLAttr }} aria-label="{{ $item.Title }}">
+      <video src="{{ $video.RelPermalink }}"{{ with $poster }} poster="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"{{ end }}
+             aria-label="{{ $item.Params.figure_alt | default $item.Title }}" muted loop playsinline autoplay preload="metadata"></video>
+      <script>(function(v){if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}})(document.currentScript.previousElementSibling);</script>
+    </a>
+  </div>
+  {{ else }}{{ with $figure }}
   <div class="pub-item-figure">
     <a href="{{ $link }}" {{ $target | safeHTMLAttr }}>
       <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
            alt="Figure from “{{ $item.Title }}”" loading="lazy">
     </a>
   </div>
-  {{ end }}
+  {{ end }}{{ end }}
 
 </div>

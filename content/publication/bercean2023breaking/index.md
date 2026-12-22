@@ -10,6 +10,7 @@ authors:
   - Andrei Tenescu
   - Marius Marcu
 doi: http://dx.doi.org/10.1007/978-3-031-44336-7_16
+external_link: http://dx.doi.org/10.1007/978-3-031-44336-7_16   # the title goes here, not to the paper's own page
 url_code: https://github.com/RayscapeAI/LISA-topK
 publication: MICCAI UNSURE
 publication_short: MICCAI UNSURE 2023

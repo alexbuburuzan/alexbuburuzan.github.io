@@ -9,6 +9,7 @@ authors:
   - Yuhan Yao
   - Puneet K. Dokania
 doi: https://doi.org/10.48550/arXiv.2512.00021
+external_link: https://doi.org/10.48550/arXiv.2512.00021   # the title goes here, not to the paper's own page
 publication: Transactions on Machine Learning Research
 publication_short: TMLR in 2026, Survey Certification
 abstract: |
